@@ -11,7 +11,7 @@ export default function Match() {
   const found = match(shape, goal, extras)
   return (
     <>
-      <div className="page-h"><div><h1>Algorithm Match</h1><p>Describe your problem and see which ideas fit, and why. The answer comes from fixed rules, so you can check each one in the lesson.</p></div></div>
+      <div className="page-h"><div><h1>Algorithm Match</h1><p>Describe your problem and see which ideas fit, and why. The answer comes from fixed rules, so you can check each one in the lesson.</p></div><Link className="btn" to="/race">Race the algorithms</Link></div>
       <div className="ask neon">
         <div className="ask-row"><label>What do you have?<select value={shape} onChange={e => set('data', e.target.value)}>{SHAPES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label><label>What do you want to do?<select value={goal} onChange={e => set('goal', e.target.value)}>{GOALS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label></div>
         <div className="chips" role="group" aria-label="What else is true?">{EXTRAS.map(([k, l]) => <button key={k} className="chip" aria-pressed={extras.includes(k)} onClick={() => set('also', (extras.includes(k) ? extras.filter(x => x !== k) : [...extras, k]).join(','))}>{l}</button>)}</div>

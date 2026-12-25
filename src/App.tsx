@@ -3,7 +3,7 @@ import { Link, Route, Routes, useLocation, useNavigationType } from 'react-route
 import Home from './pages/Home'
 import Shell from './ui/Shell'
 
-const Match = lazy(() => import('./pages/Match')), Plan = lazy(() => import('./pages/Plan')), Lesson = lazy(() => import('./pages/Lesson')), Visualizer = lazy(() => import('./pages/Visualizer')), Playground = lazy(() => import('./pages/Playground')), Interviews = lazy(() => import('./pages/Interviews')), Interview = lazy(() => import('./pages/Interview')), Progress = lazy(() => import('./pages/Progress')), Bookmarks = lazy(() => import('./pages/Bookmarks'))
+const Match = lazy(() => import('./pages/Match')), Plan = lazy(() => import('./pages/Plan')), Lesson = lazy(() => import('./pages/Lesson')), Visualizer = lazy(() => import('./pages/Visualizer')), Playground = lazy(() => import('./pages/Playground')), Interviews = lazy(() => import('./pages/Interviews')), Interview = lazy(() => import('./pages/Interview')), Progress = lazy(() => import('./pages/Progress')), Bookmarks = lazy(() => import('./pages/Bookmarks')), Race = lazy(() => import('./pages/Race'))
 
 function ScrollToTop() {
   const { pathname } = useLocation(), how = useNavigationType(), last = useRef(pathname)
@@ -25,6 +25,7 @@ export default function App() {
         <Route path="/plan" element={<Plan />} />
         <Route path="/learn/:code" element={<Lesson />} />
         <Route path="/visualizer/:code?" element={<Visualizer />} />
+        <Route path="/race" element={<Race />} />
         <Route path="/playground" element={<Playground />} />
         <Route path="/interviews" element={<Interviews />} />
         <Route path="/interviews/:id" element={<Interview />} />
