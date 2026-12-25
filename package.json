@@ -1,6 +1,6 @@
 {
   "name": "dsa-visualizer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "description": "70 data structures and algorithms lessons you can run, watch line by line and edit in the browser",
   "scripts": {

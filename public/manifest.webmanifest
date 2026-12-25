@@ -1,0 +1,29 @@
+{
+  "name": "DSA Visualizer",
+  "short_name": "DSA Visualizer",
+  "description": "70 data structures and algorithms lessons you can run line by line",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04040f",
+  "theme_color": "#04040f",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

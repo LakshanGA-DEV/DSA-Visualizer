@@ -10,7 +10,7 @@ import { Icon, type IconName } from './icons'
 
 const NAV: { to: string; label: string; icon: IconName; also?: string }[] = [
   { to: '/', label: 'Home', icon: 'home' }, { to: '/match', label: 'Algorithm Match', icon: 'target' }, { to: '/plan', label: 'Learning Plan', icon: 'book', also: '/learn' }, { to: '/interviews', label: 'Mock Interviews', icon: 'mic' },
-  { to: '/visualizer', label: 'Visualizer', icon: 'play' }, { to: '/playground', label: 'Playground', icon: 'code' }, { to: '/progress', label: 'Progress', icon: 'chart' }, { to: '/bookmarks', label: 'Bookmarks', icon: 'mark' },
+  { to: '/visualizer', label: 'Visualizer', icon: 'play', also: '/race' }, { to: '/playground', label: 'Playground', icon: 'code' }, { to: '/progress', label: 'Progress', icon: 'chart' }, { to: '/bookmarks', label: 'Bookmarks', icon: 'mark' },
 ]
 export const Mark = ({ size = 40 }: { size?: number }) => <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mk" x1="0" x2="1"><stop stopColor="#28d2ff" /><stop offset=".55" stopColor="#7b7bff" /><stop offset="1" stopColor="#f45bff" /></linearGradient></defs><path d="M6 33 20 7l14 26M12.500 24h15" fill="none" stroke="url(#mk)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /><circle cx="20" cy="7" r="4.200" fill="#b58bff" /><circle cx="6.500" cy="32.500" r="4.200" fill="#28d2ff" /><circle cx="33.500" cy="32.500" r="4.200" fill="#f45bff" /></svg>
 
@@ -38,7 +38,7 @@ function Me() {
   return <div ref={ref} style={{ position: 'relative' }}><button className="me" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><img src={me} alt="" /></button>
     {open && <div className="pop"><Link to="/progress" onClick={() => setOpen(false)}>My progress<small>Streak, reviews and backup</small></Link><button className="item" role="switch" aria-checked={!calm} onClick={() => set({ calm: !calm })}>Animations: {calm ? 'off' : 'on'}<small>Glow and moving edges</small></button><button className="item" role="switch" aria-checked={remind} onClick={() => set({ remind: !remind })}>Review dot: {remind ? 'on' : 'off'}<small>A red dot on the bell when a review is due</small></button></div>}</div>
 }
-const PAGES: [string, string, string][] = NAV.map(n => [n.label, n.to, 'page'])
+const PAGES: [string, string, string][] = [...NAV.map((n): [string, string, string] => [n.label, n.to, 'page']), ['Algorithm race', '/race', 'page']]
 function Palette({ open, close }: { open: boolean; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null), nav = useNavigate(), [q, setQ] = useState(''), [k, setK] = useState(0)
   useEffect(() => { const d = ref.current; if (open && !d?.open) { setQ(''); setK(0); d?.showModal() } else if (!open && d?.open) d.close() }, [open])
@@ -69,7 +69,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       <div className="main">
         <header className="top">
           <button className="round burger" aria-label="Open the menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}><Icon name="menu" size={24} /></button>
-          <button className="find" onClick={() => setFind(true)}><Icon name="search" /><span className="long">Search topics and interviews</span><kbd>Ctrl K</kbd></button>
+          <button className="find" aria-label="Search topics and interviews, Ctrl K" onClick={() => setFind(true)}><Icon name="search" /><span className="long">Search topics and interviews</span><kbd>Ctrl K</kbd></button>
           <span className="grow" />
           <Link to="/progress" className="pill" aria-label={`${days}-day streak`}><Icon name="flame" size={21} /><b>{days}<span>-day streak</span></b></Link><Reviews /><Me />
         </header>
