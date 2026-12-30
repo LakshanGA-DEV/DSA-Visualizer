@@ -74,7 +74,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <Link to="/progress" className="pill" aria-label={`${days}-day streak`}><Icon name="flame" size={21} /><b>{days}<span>-day streak</span></b></Link><Reviews /><Me />
         </header>
         <main id="main" tabIndex={-1} style={{ outline: 'none' }}>{children}</main>
-        <footer className="foot">Your progress is stored only in this browser. Save a backup on the <Link to="/progress" style={{ textDecoration: 'underline' }}>Progress</Link> page.</footer>
+        <footer className="foot">Your progress is stored only in this browser. Save a backup on the <Link to="/progress" style={{ textDecoration: 'underline' }}>Progress</Link> page. <a href="landing.html" style={{ textDecoration: 'underline' }}>About this app</a></footer>
       </div>
       <Palette open={find} close={() => setFind(false)} />
     </div>
