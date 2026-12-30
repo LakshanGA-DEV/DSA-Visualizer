@@ -10,6 +10,19 @@
 
 **[Live demo](https://dsa-visualizer-beige-five.vercel.app/)** · **[See it in action](docs/screenshots)**: screenshots of the main pages.
 
+## Landing page
+
+Open `/landing.html` in the app or the live demo. Everything on it moves and can be tried out.
+
+![DSA Visualizer landing page](docs/screenshots/landing-page.webp)
+
+<details>
+<summary>On a phone</summary>
+
+<img src="docs/screenshots/landing-page-phone.webp" alt="DSA Visualizer landing page on a phone" width="300">
+
+</details>
+
 ## What is inside
 
 | Page | What you do there |
